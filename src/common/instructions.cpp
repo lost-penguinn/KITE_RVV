@@ -376,8 +376,34 @@ static const std::unordered_set<std::string> valid_instructions = {
     "fdiv.d", "fsqrt.d", "fsgnj.d", "fsgnjn.d", "fsgnjx.d", "fmin.d", "fmax.d", "fcvt.s.d",
     "fcvt.d.s", "feq.d", "flt.d", "fle.d", "fclass.d", "fcvt.w.d", "fcvt.wu.d", "fcvt.d.w",
     "fcvt.d.wu", "fcvt.l.d", "fcvt.lu.d", "fmv.x.d", "fcvt.d.l", "fcvt.d.lu", "fmv.d.x",
-    "vadd.vv", "vsetvli",
+    // Vectors
+    "vadd.vv", "vsub.vv", "vmul.vv",
+    "vand.vv", "vor.vv", "vxor.vv",
+    "vadd.vx", "vsub.vx", "vrsub.vx", "vmul.vx",
+    "vsetvli", "vmv.v.i", "vmv.v.x",
+    "vle32.v", "vse32.v",
+    "vand.vx", "vor.vx", "vxor.vx",
+    "vredsum.vs",
+    "vredand.vs",
+    "vredor.vs",
+    "vredxor.vs",
+    "vredmin.vs",
+    "vredmax.vs",
+    "vredminu.vs",
+    "vredmaxu.vs",
+    "vmatmul.strassen",
 
+        // Integer min/max
+    "vmin.vv", "vmax.vv", "vminu.vv", "vmaxu.vv",
+
+    // Integer comparisons
+    "vmseq.vv", "vmsne.vv", "vmslt.vv", "vmsltu.vv",
+    "vmsle.vv", "vmsleu.vv",
+
+    // Floating-point vector operations
+    "vfadd.vv", "vfsub.vv", "vfmul.vv", "vfdiv.vv",
+    "vfmin.vv", "vfmax.vv",
+    "vfsgnj.vv", "vfsgnjn.vv", "vfsgnjx.vv",
 };
 
 static const std::unordered_set<std::string> RTypeInstructions = {
@@ -969,7 +995,56 @@ std::unordered_map<std::string, std::vector<SyntaxType>> instruction_syntax_map 
                                             // (floating-point) register without conversion
     {"vadd.vv", {SyntaxType::O_VEC_C_VEC_C_VEC}},
     {"vsetvli", {SyntaxType::O_GPR_C_GPR_C_I}},
+    {"vmv.v.i", {SyntaxType::O_VEC_C_I}},
+    {"vmv.v.x", {SyntaxType::O_VEC_C_GPR}},
+    {"vsub.vv", {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vmul.vv", {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vand.vv", {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vor.vv",  {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vxor.vv", {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vadd.vx",  {SyntaxType::O_VEC_C_VEC_C_GPR}},
+    {"vsub.vx",  {SyntaxType::O_VEC_C_VEC_C_GPR}},
+    {"vrsub.vx", {SyntaxType::O_VEC_C_VEC_C_GPR}},
+    {"vmul.vx",  {SyntaxType::O_VEC_C_VEC_C_GPR}},
+    {"vle32.v", {SyntaxType::O_VEC_C_LP_GPR_RP}},
+    {"vse32.v", {SyntaxType::O_VEC_C_LP_GPR_RP}},
+    {"vand.vx", {SyntaxType::O_VEC_C_VEC_C_GPR}},
+    {"vor.vx",  {SyntaxType::O_VEC_C_VEC_C_GPR}},
+    {"vxor.vx", {SyntaxType::O_VEC_C_VEC_C_GPR}},
+    {"vredsum.vs", {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vredand.vs", {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vredor.vs",  {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vredxor.vs", {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vredmin.vs",  {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vredmax.vs",  {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vredminu.vs", {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vredmaxu.vs", {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vmatmul.strassen", {SyntaxType::O_VEC_C_VEC_C_VEC}},
 
+        // Integer min/max
+    {"vmin.vv",  {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vmax.vv",  {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vminu.vv", {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vmaxu.vv", {SyntaxType::O_VEC_C_VEC_C_VEC}},
+
+    // Integer comparisons
+    {"vmseq.vv",  {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vmsne.vv",  {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vmslt.vv",  {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vmsltu.vv", {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vmsle.vv",  {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vmsleu.vv", {SyntaxType::O_VEC_C_VEC_C_VEC}},
+
+    // Floating-point vector operations
+    {"vfadd.vv",   {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vfsub.vv",   {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vfmul.vv",   {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vfdiv.vv",   {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vfmin.vv",   {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vfmax.vv",   {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vfsgnj.vv",  {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vfsgnjn.vv", {SyntaxType::O_VEC_C_VEC_C_VEC}},
+    {"vfsgnjx.vv", {SyntaxType::O_VEC_C_VEC_C_VEC}},
 };
 
 bool isValidInstruction(const std::string &instruction)
@@ -1209,6 +1284,8 @@ std::string getExpectedSyntaxes(const std::string &opcode)
         {SyntaxType::O_GPR_C_FPR_C_RM, "<gp-reg>, <fp-reg>, <rm>"},
         {SyntaxType::O_GPR_C_FPR_C_FPR, "<gp-reg>, <fp-reg>, <fp-reg>"},
         {SyntaxType::O_FPR_C_I_LP_GPR_RP, "<fp-reg>, <imm>(<gp-reg>)"},
+        {SyntaxType::O_VEC_C_I, "<vec-reg>, <imm>"},
+        {SyntaxType::O_VEC_C_GPR, "<vec-reg>, <gp-reg>"},
     };
 
     std::string syntaxes;
