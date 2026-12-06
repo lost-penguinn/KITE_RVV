@@ -245,6 +245,13 @@ void RVSSProcessor::Execute()
         return;
     }
 
+    if (funct3 == 0b111)
+        ExecuteVsetvli();
+    else
+        ExecuteVector();
+
+    return;
+}
     uint8_t rs1 = (current_instruction_ >> 15) & 0b11111;
     uint8_t rs2 = (current_instruction_ >> 20) & 0b11111;
 
